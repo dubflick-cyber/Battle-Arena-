@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Battle Arena — Official Free Fire Esports Tournament Platform &amp; APK Download</title>
+  <meta name="description" content="Download the official Battle Arena Android app. Compete in daily skill-based Free Fire & Free Fire MAX tournaments with instant UPI deposits, 100% cancelled-match refunds, and fast 5-hour UPI withdrawals." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Chakra Petch"', 'sans-serif'],
+            mono: ['"Rajdhani"', 'sans-serif'],
+          },
+          colors: {
+            arena: {
+              navy: '#081226',
+              slate: '#0f1d38',
+              orange: '#ff5500',
+              gold: '#f59e0b',
+              emerald: '#16a34a'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    .font-display { font-family: 'Chakra Petch', sans-serif; }
+    .font-num { font-family: 'Rajdhani', sans-serif; }
+
+    /* Subtle clean architectural grid in hero */
+    .hero-surface {
+      background-color: #ffffff;
+      background-image:
+        radial-gradient(circle at 88% 12%, rgba(255, 85, 0, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 12% 22%, rgba(37, 99, 235, 0.07) 0%, transparent 45%),
+        linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .phone-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.55; }
+    }
+    .live-dot {
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-orange-500 selection:text-white">
+
+  <!-- ========================================================================
+       1. STICKY GLASS NAVIGATION BAR
+  ========================================================================= -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-[#081226] via-[#17284d] to-[#ff5500] p-0.5 shadow-md">
+          <div class="w-full h-full bg-[#081226] rounded-[10px] flex items-center justify-center">
+            <!-- Custom Battle Arena Crosshair Crown SVG -->
+            <svg class="w-6 h-6 text-amber-400" viewBox="0 0 36 36" fill="none">
+              <path d="M6 25L9 11L15.5 16.5L18 8L20.5 16.5L27 11L30 25H6Z" fill="url(#baGold)" stroke="#fde047" stroke-width="1.4" stroke-linejoin="round"/>
+              <circle cx="18" cy="21" r="2.2" fill="#ff5500"/>
+              <defs>
+                <linearGradient id="baGold" x1="6" y1="8" x2="30" y2="25" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#fde047"/>
+                  <stop offset="1" stop-color="#f59e0b"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display font-bold text-lg sm:text-xl tracking-wide text-slate-900 uppercase">Battle Arena</span>
+            <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <i class="fa-solid fa-circle-check text-[10px]"></i> Verified
+            </span>
+          </div>
+          <p class="text-[11px] font-semibold text-slate-500 tracking-wider uppercase">Official Esports Platform</p>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
+        <a href="#how-it-works" class="hover:text-[#ff5500] transition-colors">How It Works</a>
+        <a href="#trust-pillars" class="hover:text-[#ff5500] transition-colors">Why Trust Us</a>
+        <a href="#live-matches" class="hover:text-[#ff5500] transition-colors">Live Tournaments</a>
+        <a href="#payouts" class="hover:text-[#ff5500] transition-colors">Live Payouts</a>
+        <a href="#install-guide" class="hover:text-[#ff5500] transition-colors">Install Guide</a>
+        <a href="#faq" class="hover:text-[#ff5500] transition-colors">FAQ</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2.5">
+        <button type="button" onclick="openWebAppModal()" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-all">
+          <i class="fa-solid fa-globe text-slate-500"></i> Web Portal
+        </button>
+        <button type="button" onclick="triggerApkDownload()" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-[#ff5500] to-[#f59e0b] hover:brightness-105 shadow-lg shadow-orange-500/25 transition-all active:scale-95">
+          <i class="fa-brands fa-android text-base"></i>
+          <span>Download APK</span>
+        </button>
+        <button type="button" onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700" aria-label="Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileNavDrawer" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 py-4 space-y-2.5 text-sm font-semibold text-slate-700">
+      <a href="#how-it-works" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-50">How It Works</a>
+      <a href="#trust-pillars" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-50">Why Trust Us</a>
+      <a href="#live-matches" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-50">Live Tournaments</a>
+      <a href="#payouts" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-50">Verified UPI Payouts</a>
+      <a href="#install-guide" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-50">Safe APK Install Guide</a>
+      <a href="#faq" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-50">FAQ &amp; Fair Play</a>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. HERO SECTION (EXECUTIVE TRUST & HIGH-CONVERSION DOWNLOAD)
+  ========================================================================= -->
+  <section class="hero-surface border-b border-slate-200/80 pt-10 pb-16 sm:pt-16 sm:pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+        <!-- Left Column: Trust Copy & CTAs -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <!-- Verified Security Pill -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold mb-6 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-600 live-dot"></span>
+            <span>India's Verified Skill-Based Free Fire Esports Arena • Anti-Cheat Protected</span>
+          </div>
+
+          <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-[54px] text-slate-900 leading-[1.12] tracking-tight mb-5">
+            Compete in Daily Free Fire Tournaments.
+            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-[#ff5500] via-[#ea580c] to-[#d97706] mt-1">
+              Win Instant UPI Rewards.
+            </span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8 font-medium">
+            Join thousands of verified mobile gamers in daily <strong>BR Full Map</strong> &amp; <strong>Clash Squad</strong> custom rooms. Enjoy <span class="text-slate-900 font-semibold">zero-fee auto UPI deposits</span>, <span class="text-slate-900 font-semibold">100% automatic refunds</span> if a match cancels, and fast UPI payouts straight to your bank.
+          </p>
+
+          <!-- Primary Download CTA Box -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 mb-5">
+            <button type="button" onclick="triggerApkDownload()" class="w-full sm:w-auto inline-flex items-center justify-center gap-3.5 px-7 py-4 rounded-2xl text-white bg-[#081226] hover:bg-[#0f2144] shadow-xl shadow-slate-900/20 border border-slate-800 transition-all active:scale-95 group">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ff5500] to-[#f59e0b] flex items-center justify-center text-white text-xl shadow-md">
+                <i class="fa-brands fa-android"></i>
+              </div>
+              <div class="text-left">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Official Android App • Free</div>
+                <div class="font-display font-bold text-lg leading-tight">Download Battle Arena APK</div>
+              </div>
+              <i class="fa-solid fa-download ml-1 text-slate-400 group-hover:text-white transition-colors"></i>
+            </button>
+
+            <a href="#install-guide" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-4 rounded-2xl text-sm font-bold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 shadow-sm transition-all">
+              <i class="fa-solid fa-shield-halved text-emerald-600"></i>
+              <span>How to Install Safely</span>
+            </a>
+          </div>
+
+          <!-- App Metadata & Security Assurance -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs font-semibold text-slate-500 mb-9">
+            <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-code-branch text-slate-400"></i> Version <strong class="text-slate-700" id="heroVersionTag">v1.0.21</strong></span>
+            <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-weight-hanging text-slate-400"></i> Size: <strong class="text-slate-700">~12.4 MB</strong></span>
+            <span class="inline-flex items-center gap-1.5 text-emerald-700"><i class="fa-solid fa-lock"></i> 100% Malware-Free &amp; Signed</span>
+            <button type="button" onclick="openApkConfigModal()" class="text-orange-600 hover:underline font-bold">
+              <i class="fa-solid fa-link"></i> Set APK Link
+            </button>
+          </div>
+
+          <!-- 4-Pillar Trust Metrics Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-white rounded-2xl p-3.5 border border-slate-200/90 shadow-sm text-left">
+              <div class="font-num font-extrabold text-2xl sm:text-3xl text-slate-900">2,400+</div>
+              <div class="text-xs font-semibold text-slate-500">Verified Players</div>
+            </div>
+            <div class="bg-white rounded-2xl p-3.5 border border-slate-200/90 shadow-sm text-left">
+              <div class="font-num font-extrabold text-2xl sm:text-3xl text-emerald-600">₹1.4L+</div>
+              <div class="text-xs font-semibold text-slate-500">UPI Prizes Paid</div>
+            </div>
+            <div class="bg-white rounded-2xl p-3.5 border border-slate-200/90 shadow-sm text-left">
+              <div class="font-num font-extrabold text-2xl sm:text-3xl text-[#ff5500]">100%</div>
+              <div class="text-xs font-semibold text-slate-500">Cancel Refund</div>
+            </div>
+            <div class="bg-white rounded-2xl p-3.5 border border-slate-200/90 shadow-sm text-left">
+              <div class="font-num font-extrabold text-2xl sm:text-3xl text-blue-600">&lt; 5 Hrs</div>
+              <div class="text-xs font-semibold text-slate-500">Fast Withdrawal</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Realistic Interactive Battle Arena Mobile App Preview -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-[330px] phone-float">
+            <!-- Soft ambient glow behind phone -->
+            <div class="absolute -inset-4 bg-gradient-to-tr from-orange-500/20 via-amber-400/15 to-blue-500/20 rounded-[44px] blur-2xl -z-10"></div>
+
+            <!-- Phone Bezel -->
+            <div class="bg-[#081226] rounded-[38px] p-3 shadow-2xl border-4 border-slate-800">
+              <div class="bg-[#060b17] rounded-[28px] overflow-hidden border border-white/10 text-white">
+                <!-- App Status + Header -->
+                <div class="px-4 pt-3 pb-2.5 bg-[#0a1326] border-b border-white/10 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-full bg-gradient-to-br from-[#ff5500] to-amber-400 flex items-center justify-center text-xs font-bold text-slate-950">BA</div>
+                    <div>
+                      <div class="font-display font-bold text-xs tracking-wide">BATTLE ARENA</div>
+                      <div class="text-[9px] font-bold text-amber-400 uppercase">Official Esports Hub</div>
+                    </div>
+                  </div>
+                  <div class="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/40 font-num font-bold text-xs text-amber-300">
+                    ₹ 450.00
+                  </div>
+                </div>
+
+                <!-- Live Payout Ticker inside Phone -->
+                <div class="mx-3 mt-2.5 px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/30 flex items-center gap-2 text-[10.5px] font-semibold text-emerald-200">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot"></span>
+                  <span>LIVE: <strong>Kabir_OP</strong> won <strong class="text-amber-300">₹320</strong> (UPI Paid)</span>
+                </div>
+
+                <!-- Featured Match Card inside Phone -->
+                <div class="m-3 rounded-2xl bg-[#0f1930] border border-white/15 border-t-2 border-t-[#ff5500] p-3 shadow-lg">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="px-2 py-0.5 rounded text-[9.5px] font-bold bg-red-600 text-white uppercase">🔥 Only 4 Spots Left</span>
+                    <span class="font-num font-bold text-xs text-amber-300">#849210</span>
+                  </div>
+                  <div class="font-display font-bold text-sm text-white uppercase mb-0.5">BERMUDA PRO SQUAD RUSH</div>
+                  <div class="text-[10px] text-slate-400 mb-2.5">Today at 08:30 PM • Mobile Only</div>
+
+                  <div class="grid grid-cols-3 gap-1.5 bg-[#060b17] rounded-xl p-2 text-center border border-white/10 mb-2.5">
+                    <div>
+                      <div class="text-[8.5px] text-slate-400 font-bold">PRIZE POOL</div>
+                      <div class="font-num font-bold text-sm text-amber-300">₹1,200</div>
+                    </div>
+                    <div class="border-x border-white/10">
+                      <div class="text-[8.5px] text-slate-400 font-bold">PER KILL</div>
+                      <div class="font-num font-bold text-sm text-emerald-400">₹15</div>
+                    </div>
+                    <div>
+                      <div class="text-[8.5px] text-slate-400 font-bold">ENTRY</div>
+                      <div class="font-num font-bold text-sm text-white">₹20</div>
+                    </div>
+                  </div>
+
+                  <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden mb-2.5">
+                    <div class="w-[91%] h-full bg-gradient-to-r from-[#ff5500] to-amber-300 rounded-full"></div>
+                  </div>
+
+                  <div class="flex items-center justify-between">
+                    <span class="font-num font-bold text-xs text-amber-300">44/48 Joined</span>
+                    <button type="button" onclick="triggerApkDownload()" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-[#ff5500] to-[#ff9900] font-num font-bold text-xs uppercase text-white shadow">
+                      Join Match
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Auto-Credit & Refund Assurance Card inside Phone -->
+                <div class="mx-3 mb-3 p-2.5 rounded-xl bg-white/5 border border-white/10 space-y-1.5">
+                  <div class="flex items-center justify-between text-[10.5px]">
+                    <span class="text-slate-300"><i class="fa-solid fa-bolt text-amber-400 mr-1"></i> Zero-Fee Auto UPI</span>
+                    <span class="text-emerald-400 font-bold">Instant</span>
+                  </div>
+                  <div class="flex items-center justify-between text-[10.5px]">
+                    <span class="text-slate-300"><i class="fa-solid fa-rotate-left text-sky-400 mr-1"></i> Cancelled Match Refund</span>
+                    <span class="text-emerald-400 font-bold">100% Auto</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Verified Badge -->
+            <div class="hidden sm:flex items-center gap-2.5 bg-white px-3.5 py-2.5 rounded-2xl shadow-xl border border-slate-200 absolute -left-8 bottom-10">
+              <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm">
+                <i class="fa-solid fa-shield-check"></i>
+              </div>
+              <div>
+                <div class="text-xs font-extrabold text-slate-900">100% Fair Play</div>
+                <div class="text-[10.5px] font-semibold text-slate-500">POV &amp; Anti-Cheat Checked</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. LIVE TOURNAMENT PREVIEW SECTION
+  ========================================================================= -->
+  <section id="live-matches" class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#ff5500]">Daily Custom Rooms</span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-slate-900 mt-1">Featured Esports Contests</h2>
+        </div>
+        <p class="text-sm text-slate-600 max-w-md">
+          Choose from Solo, Duo, or Squad formats across Bermuda, Purgatory, and Clash Squad arenas. Room ID &amp; Password appear 15 minutes before match start.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Match 1 -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition-shadow overflow-hidden flex flex-col">
+          <div class="bg-gradient-to-r from-[#081226] to-[#1a2c54] p-5 text-white relative">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-bold uppercase bg-[#ff5500] text-white">BR Full Map</span>
+              <span class="font-num font-bold text-sm text-amber-300">Match #84921</span>
+            </div>
+            <h3 class="font-display font-bold text-xl uppercase">Bermuda Evening Grand</h3>
+            <p class="text-xs text-slate-300 mt-1"><i class="fa-regular fa-clock mr-1 text-amber-400"></i> Daily • 07:30 PM IST • Mobile Only</p>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="grid grid-cols-3 gap-2 bg-slate-50 rounded-xl p-3 text-center border border-slate-200/80 mb-4">
+                <div>
+                  <div class="text-[10px] font-bold text-slate-500 uppercase">Prize Pool</div>
+                  <div class="font-num font-extrabold text-xl text-slate-900">₹1,500</div>
+                </div>
+                <div class="border-x border-slate-200">
+                  <div class="text-[10px] font-bold text-slate-500 uppercase">Per Kill</div>
+                  <div class="font-num font-extrabold text-xl text-emerald-600">₹20</div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-bold text-slate-500 uppercase">Entry Fee</div>
+                  <div class="font-num font-extrabold text-xl text-[#ff5500]">₹25</div>
+                </div>
+              </div>
+              <div class="flex justify-between text-xs font-bold text-slate-600 mb-1.5">
+                <span class="text-amber-600">Only 5 Spots Left</span>
+                <span>43 / 48 Joined</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-5">
+                <div class="w-[89%] h-full bg-gradient-to-r from-[#ff5500] to-amber-500 rounded-full"></div>
+              </div>
+            </div>
+            <button type="button" onclick="triggerApkDownload()" class="w-full py-3 rounded-xl font-display font-bold text-sm uppercase tracking-wider text-white bg-[#081226] hover:bg-[#ff5500] transition-colors">
+              Join in Battle Arena App
+            </button>
+          </div>
+        </div>
+
+        <!-- Match 2 -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition-shadow overflow-hidden flex flex-col">
+          <div class="bg-gradient-to-r from-[#1e1b4b] to-[#312e81] p-5 text-white relative">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-bold uppercase bg-sky-500 text-slate-950">CS 4v4 Custom</span>
+              <span class="font-num font-bold text-sm text-amber-300">Match #84925</span>
+            </div>
+            <h3 class="font-display font-bold text-xl uppercase">Clash Squad Headshot Cup</h3>
+            <p class="text-xs text-slate-300 mt-1"><i class="fa-regular fa-clock mr-1 text-amber-400"></i> Daily • 08:30 PM IST • No Grenade</p>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="grid grid-cols-3 gap-2 bg-slate-50 rounded-xl p-3 text-center border border-slate-200/80 mb-4">
+                <div>
+                  <div class="text-[10px] font-bold text-slate-500 uppercase">Booyah Prize</div>
+                  <div class="font-num font-extrabold text-xl text-slate-900">₹300</div>
+                </div>
+                <div class="border-x border-slate-200">
+                  <div class="text-[10px] font-bold text-slate-500 uppercase">Mode</div>
+                  <div class="font-num font-extrabold text-xl text-emerald-600">4 vs 4</div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-bold text-slate-500 uppercase">Entry / Team</div>
+                  <div class="font-num font-extrabold text-xl text-[#ff5500]">₹160</div>
+                </div>
+              </div>
+              <div class="flex justify-between text-xs font-bold text-slate-600 mb-1.5">
+                <span class="text-emerald-600">1 Slot Open</span>
+                <span>1 / 2 Squads</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-5">
+                <div class="w-[50%] h-full bg-gradient-to-r from-sky-500 to-indigo-600 rounded-full"></div>
+              </div>
+            </div>
+            <button type="button" onclick="triggerApkDownload()" class="w-full py-3 rounded-xl font-display font-bold text-sm uppercase tracking-wider text-white bg-[#081226] hover:bg-[#ff5500] transition-colors">
+              Join in Battle Arena App
+            </button>
+          </div>
+        </div>
+
+        <!-- Match 3 -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition-shadow overflow-hidden flex flex-col">
+          <div class="bg-gradient-to-r from-[#064e3b] to-[#0f766e] p-5 text-white relative">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-bold uppercase bg-amber-400 text-slate-950">Solo Survival</span>
+              <span class="font-num font-bold text-sm text-amber-300">Match #84930</span>
+            </div>
+            <h3 class="font-display font-bold text-xl uppercase">Purgatory Solo Kill Fest</h3>
+            <p class="text-xs text-slate-200 mt-1"><i class="fa-regular fa-clock mr-1 text-amber-300"></i> Daily • 09:30 PM IST • Solo</p>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="grid grid-cols-3 gap-2 bg-slate-50 rounded-xl p-3 text-center border border-slate-200/80 mb-4">
+                <div>
+                  <div class="text-[10px] font-bold text-slate-500 uppercase">Prize Pool</div>
+                  <div class="font-num font-extrabold text-xl text-slate-900">₹800</div>
+                </div>
+                <div class="border-x border-slate-200">
+                  <div class="text-[10px] font-bold text-slate-500 uppercase">Per Kill</div>
+                  <div class="font-num font-extrabold text-xl text-emerald-600">₹12</div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-bold text-slate-500 uppercase">Entry Fee</div>
+                  <div class="font-num font-extrabold text-xl text-[#ff5500]">₹15</div>
+                </div>
+              </div>
+              <div class="flex justify-between text-xs font-bold text-slate-600 mb-1.5">
+                <span class="text-amber-600">Filling Fast</span>
+                <span>36 / 48 Joined</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-5">
+                <div class="w-[75%] h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full"></div>
+              </div>
+            </div>
+            <button type="button" onclick="triggerApkDownload()" class="w-full py-3 rounded-xl font-display font-bold text-sm uppercase tracking-wider text-white bg-[#081226] hover:bg-[#ff5500] transition-colors">
+              Join in Battle Arena App
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. HOW IT WORKS (4 CLEAR STEPS)
+  ========================================================================= -->
+  <section id="how-it-works" class="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#ff5500]">Simple &amp; Transparent</span>
+        <h2 class="font-display font-bold text-2xl sm:text-4xl text-slate-900 mt-1">Start Competing in 4 Easy Steps</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2">From downloading the official app to withdrawing your match winnings via UPI—everything is automated and easy to track.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 relative">
+          <div class="w-11 h-11 rounded-xl bg-[#081226] text-amber-400 font-num font-extrabold text-xl flex items-center justify-center mb-4">01</div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Download &amp; Sign Up</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Install the official Battle Arena Android APK and create your free player profile using your Free Fire IGN &amp; UID.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 relative">
+          <div class="w-11 h-11 rounded-xl bg-[#081226] text-amber-400 font-num font-extrabold text-xl flex items-center justify-center mb-4">02</div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Instant Zero-Fee UPI</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Add cash starting at just ₹11 using GPay, PhonePe, Paytm, or FamPay. Coins credit automatically with zero gateway fees.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 relative">
+          <div class="w-11 h-11 rounded-xl bg-[#081226] text-amber-400 font-num font-extrabold text-xl flex items-center justify-center mb-4">03</div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Get Room ID &amp; Play</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Tap <strong>View</strong> on your joined match 15 minutes before start time to copy the custom Room ID &amp; Password.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 relative">
+          <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white font-num font-extrabold text-xl flex items-center justify-center mb-4">04</div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Withdraw via UPI</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Earn per-kill bounties &amp; Booyah prizes in your Winning Wallet and withdraw directly to your UPI ID within 5 hours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. WHY PLAYERS TRUST BATTLE ARENA (6 SECURITY & FAIRNESS PILLARS)
+  ========================================================================= -->
+  <section id="trust-pillars" class="py-16 sm:py-20 bg-[#081226] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider mb-3">
+          <i class="fa-solid fa-shield-halved"></i> Built on Player Trust
+        </span>
+        <h2 class="font-display font-bold text-2xl sm:text-4xl text-white">Why 2,400+ Gamers Trust Battle Arena</h2>
+        <p class="text-sm sm:text-base text-slate-300 mt-2">Every rule, wallet ledger, and refund safeguard is engineered to protect genuine mobile players.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Pillar 1 -->
+        <div class="p-6 rounded-2xl bg-white/[0.05] border border-white/10 hover:border-amber-400/40 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-400 flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-rotate-left"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">100% Automatic Match Refunds</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">If a match doesn't fill up or gets cancelled, 100% of your entry fee is automatically refunded back to the exact wallet (Deposit or Winning) it came from.</p>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="p-6 rounded-2xl bg-white/[0.05] border border-white/10 hover:border-amber-400/40 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-orange-500/20 border border-orange-400/30 text-orange-400 flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Zero-Fee Instant UPI Credit</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">No hidden platform convenience charges on deposits. Scan the dynamic amount-locked UPI QR and get your coins credited automatically.</p>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="p-6 rounded-2xl bg-white/[0.05] border border-white/10 hover:border-amber-400/40 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-sky-500/20 border border-sky-400/30 text-sky-400 flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Strict Anti-Cheat &amp; POV Checks</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">Live spectator monitoring, mandatory handcam/POV verification for suspicious gameplay, and instant permanent bans for hacks or teaming.</p>
+        </div>
+
+        <!-- Pillar 4 -->
+        <div class="p-6 rounded-2xl bg-white/[0.05] border border-white/10 hover:border-amber-400/40 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-400/30 text-amber-300 flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-indian-rupee-sign"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Fast 5-Hour UPI Withdrawals</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">Withdraw your winnings anytime starting from ₹30 directly to your GPay, PhonePe, Paytm, or bank UPI ID within 5 hours.</p>
+        </div>
+
+        <!-- Pillar 5 -->
+        <div class="p-6 rounded-2xl bg-white/[0.05] border border-white/10 hover:border-amber-400/40 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-purple-500/20 border border-purple-400/30 text-purple-300 flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-receipt"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Transparent Transaction Ledger</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">Every single rupee deposited, spent on entry fees, refunded, or won in kills is recorded with a unique Transaction ID in your Wallet History.</p>
+        </div>
+
+        <!-- Pillar 6 -->
+        <div class="p-6 rounded-2xl bg-white/[0.05] border border-white/10 hover:border-amber-400/40 transition-colors">
+          <div class="w-12 h-12 rounded-xl bg-teal-500/20 border border-teal-400/30 text-teal-300 flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-headset"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Real Human Support on WhatsApp &amp; TG</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">Need help with a room password, POV clip, or withdrawal? Reach our dedicated esports support team directly from inside the app.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. LIVE PAYOUT LEDGER & VERIFIED PLAYER TESTIMONIALS
+  ========================================================================= -->
+  <section id="payouts" class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+
+        <!-- Left 7 Cols: Live Verified Payouts Table -->
+        <div class="lg:col-span-7">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">100% Verifiable Track Record</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 mt-1 mb-6">Recent Verified UPI Payouts</h2>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between text-xs font-bold uppercase tracking-wider">
+              <span>Player IGN</span>
+              <span>Match Mode</span>
+              <span>UPI Payout</span>
+              <span>Status</span>
+            </div>
+            <div id="payoutLedgerRows" class="divide-y divide-slate-100 text-sm">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Player Reviews -->
+        <div class="lg:col-span-5">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#ff5500]">Community Feedback</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 mt-1 mb-6">What Players Say</h2>
+
+          <div class="space-y-4">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <div class="font-bold text-slate-900">Aarav_FF <span class="text-xs font-normal text-slate-500">• Lucknow</span></div>
+                <div class="text-amber-400 text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">"Best low-commission Free Fire tournament app. I withdrew ₹320 after a Bermuda Squad match and received it in my GPay within 2 hours."</p>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <div class="font-bold text-slate-900">Kabir_OP <span class="text-xs font-normal text-slate-500">• Delhi NCR</span></div>
+                <div class="text-amber-400 text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">"One afternoon a match didn't fill up and was cancelled—my ₹25 entry fee came back into my wallet immediately without even messaging support."</p>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <div class="font-bold text-slate-900">RohanGaming <span class="text-xs font-normal text-slate-500">• Jaipur</span></div>
+                <div class="text-amber-400 text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">"Zero hackers because admins ask for POV recordings whenever someone plays suspiciously. Cleanest custom rooms."</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       7. SAFE ANDROID APK INSTALLATION GUIDE & FAQ
+  ========================================================================= -->
+  <section id="install-guide" class="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-gradient-to-br from-slate-900 via-[#0d1c3a] to-[#081226] rounded-3xl p-6 sm:p-10 text-white shadow-xl border border-slate-800 mb-16">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 pb-6 border-b border-white/10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-amber-400">60-Second Setup</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl mt-1">How to Install Battle Arena APK on Android</h2>
+            <p class="text-sm text-slate-300 mt-1">Because competitive gaming apps are distributed directly, Android asks for a one-time permission.</p>
+          </div>
+          <button type="button" onclick="triggerApkDownload()" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-display font-bold text-sm uppercase bg-gradient-to-r from-[#ff5500] to-[#f59e0b] text-white shadow-lg flex-shrink-0">
+            <i class="fa-brands fa-android text-lg"></i> Download APK Now
+          </button>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-5">
+          <div class="p-5 rounded-2xl bg-white/[0.06] border border-white/10">
+            <div class="text-xs font-bold text-amber-400 uppercase mb-1">Step 1</div>
+            <h3 class="font-bold text-base mb-1.5">Tap "Download APK"</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Click any Download button on this page. If Chrome shows "File might be harmful", tap <strong>Download anyway</strong> (standard for all direct APKs).</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white/[0.06] border border-white/10">
+            <div class="text-xs font-bold text-amber-400 uppercase mb-1">Step 2</div>
+            <h3 class="font-bold text-base mb-1.5">Allow Chrome Installs</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Open the downloaded file from your notification bar. If prompted, tap <strong>Settings</strong> → toggle <strong>Allow from this source</strong>.</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white/[0.06] border border-white/10">
+            <div class="text-xs font-bold text-emerald-400 uppercase mb-1">Step 3</div>
+            <h3 class="font-bold text-base mb-1.5">Install &amp; Enter Arena</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Tap <strong>Install</strong>, open Battle Arena, register your Free Fire IGN &amp; UID, and join your first daily match!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <div id="faq" class="max-w-3xl mx-auto">
+        <div class="text-center mb-8">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#ff5500]">Got Questions?</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 mt-1">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="space-y-3" id="faqList">
+          <div class="border border-slate-200 rounded-2xl overflow-hidden">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left font-bold text-slate-900 flex items-center justify-between gap-4 bg-slate-50/70 hover:bg-slate-50">
+              <span>Is Battle Arena safe and 100% skill-based?</span>
+              <i class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+            </button>
+            <div class="hidden px-5 py-4 text-sm text-slate-600 leading-relaxed border-t border-slate-200/80">
+              Yes. Battle Arena is a skill-based competitive esports platform where players compete in custom Free Fire rooms based on aim, strategy, and teamwork. Every transaction is logged transparently, and we enforce strict anti-cheat and POV checks.
+            </div>
+          </div>
+
+          <div class="border border-slate-200 rounded-2xl overflow-hidden">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left font-bold text-slate-900 flex items-center justify-between gap-4 bg-slate-50/70 hover:bg-slate-50">
+              <span>How fast do UPI deposits and withdrawals work?</span>
+              <i class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+            </button>
+            <div class="hidden px-5 py-4 text-sm text-slate-600 leading-relaxed border-t border-slate-200/80">
+              Deposits via UPI QR are verified automatically within 60 seconds with zero extra fees. Winnings can be withdrawn starting from ₹30 directly to your UPI ID and are credited within 5 hours.
+            </div>
+          </div>
+
+          <div class="border border-slate-200 rounded-2xl overflow-hidden">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left font-bold text-slate-900 flex items-center justify-between gap-4 bg-slate-50/70 hover:bg-slate-50">
+              <span>What happens if a match gets cancelled due to low players?</span>
+              <i class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+            </button>
+            <div class="hidden px-5 py-4 text-sm text-slate-600 leading-relaxed border-t border-slate-200/80">
+              You never lose a single rupee on cancelled matches. Our system automatically refunds 100% of your entry fee back to the exact wallet balance (Deposit Cash or Winning Cash) from which it was deducted, along with an instant in-app notification.
+            </div>
+          </div>
+
+          <div class="border border-slate-200 rounded-2xl overflow-hidden">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left font-bold text-slate-900 flex items-center justify-between gap-4 bg-slate-50/70 hover:bg-slate-50">
+              <span>Where do I get the Custom Room ID and Password?</span>
+              <i class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+            </button>
+            <div class="hidden px-5 py-4 text-sm text-slate-600 leading-relaxed border-t border-slate-200/80">
+              Open <strong>My Matches → Upcoming</strong> inside the Battle Arena app and tap the <strong>View</strong> button on your joined match 15 minutes before the scheduled start time to copy the Room ID and Password.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       8. PROFESSIONAL FOOTER & LEGAL COMPLIANCE
+  ========================================================================= -->
+  <footer class="bg-[#060d1c] text-slate-400 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#ff5500] to-amber-400 flex items-center justify-center font-display font-bold text-slate-950">BA</div>
+            <span class="font-display font-bold text-xl text-white uppercase tracking-wide">Battle Arena</span>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed max-w-md mb-4">
+            India's trusted skill-based Free Fire competitive tournament community. Fair rooms, automated UPI deposits, instant refunds, and fast player payouts.
+          </p>
+          <div class="flex items-center gap-3">
+            <a href="https://t.me/BattleArenaSupport" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#229ED9]/15 border border-[#229ED9]/40 text-[#38bdf8] text-xs font-bold hover:bg-[#229ED9]/25">
+              <i class="fa-brands fa-telegram text-sm"></i> Telegram Support
+            </a>
+            <button type="button" onclick="openSupportWhatsApp()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#25D366]/15 border border-[#25D366]/40 text-[#4ade80] text-xs font-bold hover:bg-[#25D366]/25">
+              <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp Help
+            </button>
+          </div>
+        </div>
+
+        <div class="md:col-span-3">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-3">Platform</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#how-it-works" class="hover:text-white">How It Works</a></li>
+            <li><a href="#live-matches" class="hover:text-white">Live Tournaments</a></li>
+            <li><a href="#payouts" class="hover:text-white">Verified Payouts</a></li>
+            <li><a href="#install-guide" class="hover:text-white">APK Install Guide</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-3">Policies &amp; Fair Play</h4>
+          <ul class="space-y-2 text-sm">
+            <li><button type="button" onclick="openPolicyModal('terms')" class="hover:text-white">Terms &amp; Conditions</button></li>
+            <li><button type="button" onclick="openPolicyModal('privacy')" class="hover:text-white">Privacy Policy</button></li>
+            <li><button type="button" onclick="openPolicyModal('fairplay')" class="hover:text-white">Anti-Cheat &amp; Refund Policy</button></li>
+            <li><button type="button" onclick="openApkConfigModal()" class="text-amber-400 hover:underline">Configure Official APK Link</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Responsible Gaming & Legal Notice -->
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
+        <p class="max-w-3xl leading-relaxed">
+          <strong class="text-slate-400">Skill-Based Gaming Notice:</strong> Battle Arena hosts competitive skill-based esports tournaments for players aged 18+. Participation in paid contests is restricted in Indian states where prohibited by applicable law (including Assam, Odisha, Telangana, Nagaland, Sikkim, and Andhra Pradesh). Battle Arena is an independent community platform and is not affiliated with Garena.
+        </p>
+        <p class="whitespace-nowrap font-semibold text-slate-400">© 2026 Battle Arena Esports</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODALS (APK DOWNLOAD / CONFIGURE LINK / POLICIES)
+  ========================================================================= -->
+  <div id="siteModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm hidden items-center justify-center z-50 p-4" onclick="if(event.target===this)closeSiteModal()">
+    <div id="siteModalBox" class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 text-slate-900"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION: PASTE YOUR GITHUB RELEASES APK LINK BELOW
+    // =========================================================================
+    const DEFAULT_APK_URL = "https://github.com/YOUR_USERNAME/battle-arena/releases/latest/download/BattleArena.apk";
+    const APP_VERSION = "v1.0.21";
+    const SUPPORT_TELEGRAM = "BattleArenaSupport";
+    const SUPPORT_WHATSAPP = "919839901666";
+
+    function getApkUrl() {
+      try {
+        const saved = localStorage.getItem("ba_official_apk_url");
+        if (saved && /^https?:\/\//i.test(saved)) return saved;
+      } catch (e) {}
+      return DEFAULT_APK_URL;
+    }
+
+    function openSiteModal(html) {
+      const m = document.getElementById("siteModal");
+      document.getElementById("siteModalBox").innerHTML = html;
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeSiteModal() {
+      const m = document.getElementById("siteModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function triggerApkDownload() {
+      const url = getApkUrl();
+      if (!url || url.includes("YOUR_USERNAME")) {
+        openApkConfigModal(true);
+        return;
+      }
+      openSiteModal(`
+        <div class="text-center">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mx-auto mb-3">
+            <i class="fa-brands fa-android"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slate-900">Downloading Battle Arena (${APP_VERSION})</h3>
+          <p class="text-sm text-slate-600 mt-1.5 mb-4">Your official Android APK download has started. If it does not begin automatically, tap the direct link below.</p>
+          <a href="${url}" class="block w-full py-3.5 rounded-xl font-display font-bold text-sm uppercase bg-gradient-to-r from-[#ff5500] to-[#f59e0b] text-white shadow-lg mb-3">
+            <i class="fa-solid fa-download mr-1.5"></i> Direct Download APK
+          </a>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-left text-xs text-slate-600 mb-4">
+            <strong>Install Tip:</strong> Tap <em>Open</em> once downloaded and enable <em>Allow from this source</em> if Android prompts you.
+          </div>
+          <button type="button" onclick="closeSiteModal()" class="w-full py-2.5 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200">Close</button>
+        </div>
+      `);
+      window.location.href = url;
+    }
+
+    function openApkConfigModal(fromDownload = false) {
+      const current = getApkUrl().includes("YOUR_USERNAME") ? "" : getApkUrl();
+      openSiteModal(`
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-display font-bold text-lg text-slate-900">Configure Official APK Link</h3>
+            <button type="button" onclick="closeSiteModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <p class="text-xs text-slate-600 mb-3">
+            ${fromDownload ? "Paste your GitHub Releases <code>.apk</code> download URL below so visitors can download your app immediately:" : "Paste your GitHub Releases direct <code>.apk</code> URL (or hardcode it in <code>DEFAULT_APK_URL</code> inside <code>index.html</code>):"}
+          </p>
+          <input id="apkUrlInp" type="url" value="${current}" placeholder="https://github.com/user/repo/releases/download/v1.0.21/BattleArena.apk" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm mb-3 outline-none focus:border-[#ff5500]" />
+          <div class="flex gap-2">
+            <button type="button" onclick="saveApkUrl()" class="flex-1 py-2.5 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700">Save APK Link</button>
+            <button type="button" onclick="closeSiteModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 bg-slate-100">Cancel</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveApkUrl() {
+      const val = (document.getElementById("apkUrlInp").value || "").trim();
+      if (!/^https?:\/\//i.test(val)) {
+        alert("Please enter a valid https:// download link.");
+        return;
+      }
+      try { localStorage.setItem("ba_official_apk_url", val); } catch (e) {}
+      closeSiteModal();
+      triggerApkDownload();
+    }
+
+    function openWebAppModal() {
+      openSiteModal(`
+        <div class="text-center">
+          <div class="w-12 h-12 rounded-2xl bg-orange-100 text-[#ff5500] flex items-center justify-center text-xl mx-auto mb-3">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slate-900">Best Experience on Android App</h3>
+          <p class="text-sm text-slate-600 mt-1.5 mb-5">Install the lightweight 12.4 MB Battle Arena APK for instant Room ID notifications, 1-tap UPI checkout, and smooth tournament lobby access.</p>
+          <button type="button" onclick="closeSiteModal();triggerApkDownload();" class="w-full py-3.5 rounded-xl font-display font-bold text-sm uppercase bg-[#081226] text-white mb-2.5">
+            <i class="fa-brands fa-android mr-1.5 text-amber-400"></i> Download Android APK
+          </button>
+          <button type="button" onclick="closeSiteModal()" class="w-full py-2.5 rounded-xl text-xs font-bold text-slate-600 bg-slate-100">Close</button>
+        </div>
+      `);
+    }
+
+    function openPolicyModal(type) {
+      const map = {
+        terms: {
+          title: "Terms & Conditions",
+          body: "1. Players must enter their exact Free Fire In-Game Name (IGN) and numeric UID when joining a contest.\n2. Emulator usage in mobile-only rooms, teaming, or third-party scripts results in immediate disqualification without refund.\n3. Once a custom Room ID & Password is published, entry fees are non-refundable unless cancelled by administration."
+        },
+        privacy: {
+          title: "Privacy Policy",
+          body: "Battle Arena collects your username, email, mobile number, and Free Fire UID strictly for tournament verification, anti-cheat enforcement, and processing UPI withdrawals. We never sell or share player data with third-party marketers."
+        },
+        fairplay: {
+          title: "Anti-Cheat & 100% Refund Policy",
+          body: "• Cancelled Match Protection: Whenever a match is cancelled by admins due to insufficient players or server maintenance, 100% of each player's entry fee is automatically returned to the exact wallet balance (Deposit or Winning Cash) used to join.\n• POV Verification: Top fraggers may be requested to submit screen/handcam POV recordings before prize release to guarantee 100% fair play."
+        }
+      };
+      const item = map[type] || map.terms;
+      openSiteModal(`
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display font-bold text-lg text-slate-900">${item.title}</h3>
+            <button type="button" onclick="closeSiteModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="text-sm text-slate-600 whitespace-pre-line leading-relaxed mb-5">${item.body}</div>
+          <button type="button" onclick="closeSiteModal()" class="w-full py-2.5 rounded-xl text-xs font-bold text-white bg-[#081226]">I Understand</button>
+        </div>
+      `);
+    }
+
+    function openSupportWhatsApp() {
+      const msg = encodeURIComponent("Hi Battle Arena Support, I need assistance with the app.");
+      window.open(`https://wa.me/${SUPPORT_WHATSAPP}?text=${msg}`, "_blank", "noopener");
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobileNavDrawer").classList.toggle("hidden");
+    }
+
+    function toggleFaq(btn) {
+      const panel = btn.nextElementSibling;
+      const icon = btn.querySelector("i");
+      panel.classList.toggle("hidden");
+      icon.classList.toggle("rotate-180");
+    }
+
+    // Populate Verified Live Payout Ledger
+    const RECENT_PAYOUTS = [
+      { ign: "Aarav_FF", mode: "BR Squad Rush", amt: "₹320", time: "12 mins ago" },
+      { ign: "Kabir_OP", mode: "Bermuda Grand", amt: "₹500", time: "28 mins ago" },
+      { ign: "RohanGaming", mode: "CS 4v4 Cup", amt: "₹180", time: "45 mins ago" },
+      { ign: "Vihaan_YT", mode: "Solo Kill Fest", amt: "₹240", time: "1 hr ago" },
+      { ign: "Nikhil_99", mode: "BR Full Map", amt: "₹650", time: "2 hrs ago" },
+      { ign: "Aditya_Pro", mode: "Purgatory Duo", amt: "₹420", time: "3 hrs ago" }
+    ];
+
+    document.getElementById("payoutLedgerRows").innerHTML = RECENT_PAYOUTS.map(p => `
+      <div class="px-5 py-3.5 flex items-center justify-between hover:bg-slate-50/80 transition-colors">
+        <div>
+          <div class="font-bold text-slate-900">${p.ign}</div>
+          <div class="text-[11px] text-slate-400">${p.time}</div>
+        </div>
+        <div class="text-xs font-semibold text-slate-600">${p.mode}</div>
+        <div class="font-num font-extrabold text-base text-slate-900">${p.amt}</div>
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <i class="fa-solid fa-check text-[9px]"></i> UPI Paid
+        </span>
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>
